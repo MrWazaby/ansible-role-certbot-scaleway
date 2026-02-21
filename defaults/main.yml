@@ -52,6 +52,9 @@ certbot_create_command: >-
   {{ '--post-hook /etc/letsencrypt/renewal-hooks/post/start_services'
     if certbot_create_standalone_stop_services and certbot_create_method == 'standalone'
   else '' }}
+  {{ '--post-hook /etc/letsencrypt/renewal-hooks/post/reload_services'
+    if certbot_create_scaleway_reload_services and certbot_create_method == 'dns-scaleway'
+  else '' }}
   {{ "--deploy-hook '" ~ cert_item.deploy_hook ~ "'"
     if 'deploy_hook' in cert_item
   else '' }}
@@ -63,7 +66,11 @@ certbot_create_standalone_stop_services:
   
 # Scaleway DNS 
 certbot_dns_cloudflare_api_token: fakeone
-
+certbot_create_scaleway_reload_services:
+  - nginx
+  # - apache
+  # - varnish
+ 
 # Available options: 'package', 'snap', 'source'.
 certbot_install_method: 'package'
 

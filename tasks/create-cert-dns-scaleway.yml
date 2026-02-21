@@ -1,4 +1,15 @@
 ---
+- name: Create post hook to reload services.
+  template:
+    src: reload_services.j2
+    dest: /etc/letsencrypt/renewal-hooks/post/reload_services
+    owner: root
+    group: root
+    mode: 0750
+  when:
+    - certbot_create_scaleway_reload_services is defined
+    - certbot_create_scaleway_reload_services is truthy
+
 - name: Determine certificate name
   set_fact:
     cert_item_name: "{{ cert_item.name | default(cert_item.domains | first | replace('*.', '')) }}"

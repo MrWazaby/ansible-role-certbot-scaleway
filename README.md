@@ -95,6 +95,11 @@ When using the `webroot` creation method, a `webroot` item has to be provided fo
 When using the `dns-scaleway` creation method, set `certbot_dns_scaleway_api_token` with your Scaleway API token.
 The process will generate a `dns-01` challenge (*DNS01*) by creating, and subsequently removing, TXT records using the Scaleway API. See [certbot-dns-scaleway documentation](https://pypi.org/project/certbot-dns-scaleway/) for details.
 
+You can then reload your services with:
+
+    certbot_create_scaleway_reload_services:
+      - nginx
+
 
 ### Source Installation from Git
 

@@ -1,0 +1,15 @@
+#!/bin/bash
+# {{ ansible_managed }}
+
+{% for item in certbot_create_scaleway_reload_services %}
+echo "reloading service {{ item }}"
+{% if ansible_facts.service_mgr == 'systemd' %}
+systemctl reload {{ item }}
+{% elif ansible_facts.service_mgr == 'upstart' %}
+initctl reload {{ item }}
+{% elif ansible_facts.service_mgr == 'openrc' %}
+rc-service {{ item }} reload
+{% else %}
+service {{ item }} reload
+{% endif %}
+{% endfor %}

@@ -26,7 +26,11 @@ By default, this role configures a cron job to run under the provided user accou
 
 ### Automatic Certificate Generation
 
-Currently the `standalone` and `webroot` method are supported for generating new certificates using this role.
+Current methods supported for generating new certificates using this role:
+
+  - `standalone`
+  - `webroot`
+  - `dns-scaleway`
 
 **For a complete example**: see the fully functional test playbook in [molecule/default/playbook-standalone-nginx-aws.yml](molecule/default/playbook-standalone-nginx-aws.yml).
 
@@ -36,7 +40,7 @@ Set `certbot_create_if_missing` to `yes` or `True` to let this role generate cer
 
     certbot_create_method: standalone
 
-Set the method used for generating certs with the `certbot_create_method` variable — current allowed values are: `standalone` or `webroot`.
+Set the method used for generating certs with the `certbot_create_method` variable — current allowed values are: `standalone`, `webroot` or `dns-scaleway`.
 
     certbot_testmode: false
 
@@ -85,6 +89,12 @@ This install method is currently experimental and may or may not work across all
 #### Webroot Certificate Generation
 
 When using the `webroot` creation method, a `webroot` item has to be provided for every `certbot_certs` item, specifying which directory to use for the authentication. Also, make sure your webserver correctly delivers contents from this directory.
+
+#### dns-scaleway Certificate Generation
+
+When using the `dns-scaleway` creation method, set `certbot_dns_scaleway_api_token` with your Scaleway API token.
+The process will generate a `dns-01` challenge (*DNS01*) by creating, and subsequently removing, TXT records using the Scaleway API. See [certbot-dns-scaleway documentation](https://pypi.org/project/certbot-dns-scaleway/) for details.
+
 
 ### Source Installation from Git
 
@@ -162,4 +172,4 @@ MIT / BSD
 
 ## Author Information
 
-This role was created in 2016 by [Jeff Geerling](https://www.jeffgeerling.com/), author of [Ansible for DevOps](https://www.ansiblefordevops.com/).
+This role was created in 2016 by [Jeff Geerling](https://www.jeffgeerling.com/), author of [Ansible for DevOps](https://www.ansiblefordevops.com/). It was forked by wazaby for scaleway compatibility with help of [this PR](https://github.com/geerlingguy/ansible-role-certbot/pull/237).

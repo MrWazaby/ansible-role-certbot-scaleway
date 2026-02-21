@@ -1,8 +1,27 @@
 ---
+- name: Install python3, pip, and cron.
+  package:
+    name:
+      - python3
+      - python3-pip
+      - cron
+    state: present
+
 - name: Install Certbot.
   package:
     name: "{{ certbot_package }}"
     state: present
+
+- name: Install Certbot dependencies.
+  pip:
+    name: "{{ cert_item }}"
+    state: present
+    break_system_packages: true
+  when:
+    - certbot_create_method in certbot_create_packages
+  loop: "{{ certbot_create_packages[certbot_create_method] }}"
+  loop_control:
+    loop_var: cert_item
 
 - name: Set Certbot script variable.
   set_fact:

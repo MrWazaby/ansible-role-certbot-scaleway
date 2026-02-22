@@ -1,4 +1,15 @@
 ---
+- name: Ensure pre and post hook folders exist.
+  file:
+    path: /etc/letsencrypt/renewal-hooks/{{ item }}
+    state: directory
+    mode: 0755
+    owner: root
+    group: root
+  with_items:
+    - pre
+    - post
+
 - name: Create post hook to reload services.
   template:
     src: reload_services.j2
